@@ -72,4 +72,86 @@ public class RegionStrip {
             return out;
         }
     }
+
+    public static final class DoublyList {
+        private static final class Node {
+            final String id;
+            Node prev;
+            Node next;
+
+            Node(String id) {
+                this.id = id;
+            }
+        }
+
+        private final Node dummy;
+        private int size;
+
+        public DoublyList() {
+            this.dummy = new Node(null);
+            this.dummy.prev = this.dummy;
+            this.dummy.next = this.dummy;
+            this.size = 0;
+        }
+
+        public void append(String id) {
+            Node node = new Node(id);
+            Node last = dummy.prev;
+            last.next = node;
+            node.prev = last;
+            node.next = dummy;
+            dummy.prev = node;
+            size++;
+        }
+
+        public boolean removeMark(String id) {
+            if (id == null) {
+                return false;
+            }
+            Node cur = dummy.next;
+            while (cur != dummy) {
+                if (id.equals(cur.id)) {
+                    cur.prev.next = cur.next;
+                    cur.next.prev = cur.prev;
+                    cur.prev = null;
+                    cur.next = null;
+                    size--;
+                    return true;
+                }
+                cur = cur.next;
+            }
+            return false;
+        }
+
+        public boolean checkReciprocity() {
+            int count = 0;
+            Node cur = dummy.next;
+            if (cur.prev != dummy) {
+                return false;
+            }
+            while (cur != dummy) {
+                if (cur.next.prev != cur || cur.prev.next != cur) {
+                    return false;
+                }
+                count++;
+                cur = cur.next;
+            }
+            return count == size;
+        }
+
+        public int size() {
+            return size;
+        }
+
+        public String[] toArray() {
+            String[] out = new String[size];
+            Node cur = dummy.next;
+            int i = 0;
+            while (cur != dummy) {
+                out[i++] = cur.id;
+                cur = cur.next;
+            }
+            return out;
+        }
+    }
 }

@@ -71,4 +71,45 @@ public class RegionOrder {
     public int size() {
         return size;
     }
+
+    public boolean dropWindow(String key) {
+        Node target = findNode(key);
+        if (target == null) {
+            return false;
+        }
+        if (target.left != null && target.right != null) {
+            Node succ = minNode(target.right);
+            target.key = succ.key;
+            removeWithAtMostOneChild(succ);
+        } else {
+            removeWithAtMostOneChild(target);
+        }
+        size--;
+        return true;
+    }
+
+    private Node minNode(Node node) {
+        Node cur = node;
+        while (cur.left != null) {
+            cur = cur.left;
+        }
+        return cur;
+    }
+
+    private void removeWithAtMostOneChild(Node node) {
+        Node child = node.left != null ? node.left : node.right;
+        if (child != null) {
+            child.parent = node.parent;
+        }
+        if (node.parent == null) {
+            root = child;
+        } else if (node == node.parent.left) {
+            node.parent.left = child;
+        } else {
+            node.parent.right = child;
+        }
+        node.parent = null;
+        node.left = null;
+        node.right = null;
+    }
 }

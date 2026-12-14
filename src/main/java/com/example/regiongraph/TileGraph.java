@@ -74,6 +74,82 @@ public class TileGraph {
         return dist;
     }
 
+    public int[] labelLowQuality(boolean[] isLow) {
+        if (isLow == null || isLow.length != vertexCount) {
+            throw new IllegalArgumentException("Arreglo de máscara incompatible");
+        }
+        int[] color = new int[vertexCount];
+        int[] component = new int[vertexCount];
+        for (int i = 0; i < vertexCount; i++) {
+            component[i] = -1;
+        }
+        int nextId = 0;
+        for (int i = 0; i < vertexCount; i++) {
+            if (isLow[i] && color[i] == 0) {
+                dfsRecursive(i, nextId++, isLow, color, component);
+            }
+        }
+        return component;
+    }
+
+    private void dfsRecursive(int u, int compId, boolean[] isLow, int[] color, int[] component) {
+        color[u] = 1;
+        component[u] = compId;
+        AdjNode cur = adjList[u];
+        while (cur != null) {
+            int v = cur.to;
+            if (isLow[v] && color[v] == 0) {
+                dfsRecursive(v, compId, isLow, color, component);
+            }
+            cur = cur.next;
+        }
+        color[u] = 2;
+    }
+
+    public int[] labelLowQualityIterative(boolean[] isLow) {
+        if (isLow == null || isLow.length != vertexCount) {
+            throw new IllegalArgumentException("Arreglo de máscara incompatible");
+        }
+        int[] color = new int[vertexCount];
+        int[] component = new int[vertexCount];
+        for (int i = 0; i < vertexCount; i++) {
+            component[i] = -1;
+        }
+        int[] stack = new int[vertexCount];
+        int nextId = 0;
+        for (int start = 0; start < vertexCount; start++) {
+            if (!isLow[start] || color[start] != 0) {
+                continue;
+            }
+            int top = 0;
+            stack[top++] = start;
+            color[start] = 1;
+            component[start] = nextId;
+            while (top > 0) {
+                int u = stack[top - 1];
+                boolean pushed = false;
+                AdjNode cur = adjList[u];
+                while (cur != null) {
+                    int v = cur.to;
+                    if (isLow[v] && color[v] == 0) {
+                        color[v] = 1;
+                        component[v] = nextId;
+                        stack[top++] = v;
+                        pushed = true;
+                        break;
+                    }
+                    cur = cur.next;
+                }
+                if (!pushed) {
+                    color[u] = 2;
+                    top--;
+                }
+            }
+            nextId++;
+        }
+        return component;
+    }
+
     private void checkVertex(int u) {
         if (u < 0 || u >= vertexCount) {
             throw new IndexOutOfBoundsException("Vértice fuera de rango: " + u);

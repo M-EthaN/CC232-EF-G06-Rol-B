@@ -14,3 +14,7 @@
 | 2026-12-13 | Recorrido BFS por niveles marcando al encolar | `src/main/java/com/example/regiongraph/TileGraph.java` | `javac --release 17` | `d802df7d8e4a18ce63f04a54d6613b7ff3150b62` |
 | 2026-12-13 | DFS recursivo e iterativo para componentes | `src/main/java/com/example/regiongraph/TileGraph.java` | `javac --release 17` | `b71f96949bb9ffe25abfde4a0ca1b29336a329c2` |
 | 2026-12-14 | Pruebas unitarias falsables y script `test.sh` | `src/test/java/com/example/regiongraph/Tests.java`, `test.sh` | `bash test.sh` (`ROL_B_TESTS_OK`) | `e254f99865f689b235cb25749382fc6e29104f63` |
+| 2026-12-14 | `README.md` del repositorio personal | `README.md` | Revisión de entregables | `3aad8156116b7c1f4efdc4304d27062be61efb38` |
+| 2026-12-14 | Script `run.sh` compatible con JDK 17 | `run.sh` | `javac --release 17` | `5adc2f090d79f6f7e301d93298b58cf656b80b54` |
+| 2026-12-14 | Ficha de evidencia `docs/evidencia/ROL.md` | `docs/evidencia/ROL.md` | Revisión de SHA largos | `d808086c2b86e3efc9df8ef91bfa73891969a7c8` |
+| 2026-12-15 | Ficha de investigación CS166 `docs/research/ROL.md` | `docs/research/ROL.md` | Revisión de contenido | `0c3f2f8f3149fbc6b64e0de76d4b6a261cd61329` |

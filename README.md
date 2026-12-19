@@ -18,6 +18,8 @@ Este módulo implementa la validación de regiones rectangulares semiabiertas $[
 
 - `src/main/java/`: código fuente del módulo (`com.example.regiongraph`)
 - `src/test/java/`: pruebas unitarias y de verificación propias
+- `docs/evidencia/ROL.md`: ficha de evidencia de las 13 semanas
+- `docs/research/ROL.md`: ficha de investigación CS166
 - `CONTRIBUTIONS.md`: registro de tareas, archivos, pruebas y SHA
 - `DECLARACIONES.md`: declaración de originalidad, fuentes y uso de IA
 
